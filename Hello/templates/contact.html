@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Concierge — Peak Atelier{% endblock %}
+
+{% block content %}
+<div class="row g-5 py-3">
+    <div class="col-lg-5" data-reveal>
+        <div class="peak-section-kicker">Direct Desk</div>
+        <h1 class="font-display display-5 mb-3">Peak Concierge</h1>
+        <p class="text-muted-luxury mb-4">
+            Questions about sizing, private gifting, or an active order? Send us a note and our client team will respond promptly.
+        </p>
+        <div class="peak-glass-panel">
+            <div class="mb-3">
+                <div class="small text-gold text-uppercase">Email</div>
+                <div>dlokendra315@gmail.com</div>
+            </div>
+            <div class="mb-3">
+                <div class="small text-gold text-uppercase">Direct Line</div>
+                <div>+91 92208 42112</div>
+            </div>
+            <div>
+                <div class="small text-gold text-uppercase">Studio Hours</div>
+                <div class="text-muted-luxury small">Monday – Saturday · 10:00 – 20:00 IST</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7" data-reveal>
+        <form method="POST" class="peak-glass-panel">
+            {% csrf_token %}
+            <h4 class="font-display fs-3 mb-4">Send a Message</h4>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label small text-muted-luxury">Your Name</label>
+                    <input type="text" name="name" class="form-control peak-input" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small text-muted-luxury">Email Address</label>
+                    <input type="email" name="email" class="form-control peak-input" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label small text-muted-luxury">Subject</label>
+                    <input type="text" name="subject" class="form-control peak-input" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label small text-muted-luxury">Message</label>
+                    <textarea name="message" rows="4" class="form-control peak-input" required></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn-luxury-gold mt-4">Send Inquiry</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

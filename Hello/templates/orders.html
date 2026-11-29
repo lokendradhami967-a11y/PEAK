@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders — Peak Atelier{% endblock %}
+
+{% block content %}
+<div class="peak-section-header" data-reveal>
+    <div>
+        <div class="peak-section-kicker">Client Archive</div>
+        <h1 class="peak-section-title">Order History</h1>
+    </div>
+    <a href="{% url 'shop' %}" class="btn-luxury-ghost py-2 px-3" style="font-size: 0.78rem;">Browse Collection</a>
+</div>
+
+{% if orders %}
+    <div class="row g-4">
+        {% for order in orders %}
+        <div class="col-12">
+            <div class="peak-glass-panel" data-reveal>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-3 border-bottom border-secondary border-opacity-25">
+                    <div>
+                        <span class="font-mono-num text-gold fw-bold fs-5">{{ order.order_number }}</span>
+                        <span class="text-muted-luxury small ms-2">{{ order.created_at|date:"M d, Y · H:i" }}</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="badge rounded-pill bg-success bg-opacity-25 text-emerald-accent px-3 py-2">{{ order.get_status_display }}</span>
+                        <span class="font-mono-num fs-5 fw-bold text-white">₹{{ order.total_amount|floatformat:0 }}</span>
+                    </div>
+                </div>
+                {% for item in order.items.all %}
+                    <div class="d-flex justify-content-between small py-1">
+                        <span class="text-muted-luxury">{{ item.product_name }} × {{ item.quantity }}</span>
+                        <span class="font-mono-num">₹{{ item.subtotal|floatformat:0 }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="peak-glass-panel text-center py-5">
+        <h3 class="font-display mb-2">No orders placed yet</h3>
+        <p class="text-muted-luxury mb-4">Your future atelier acquisitions will appear here.</p>
+        <a href="{% url 'shop' %}" class="btn-luxury-gold">Start Shopping</a>
+    </div>
+{% endif %}
+{% endblock %}

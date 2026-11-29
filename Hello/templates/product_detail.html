@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} — Peak Atelier{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{% url 'index' %}" class="text-muted-luxury">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'shop' %}" class="text-muted-luxury">Collection</a></li>
+        {% if product.category %}
+            <li class="breadcrumb-item">
+                <a href="{% url 'shop' %}?category={{ product.category.slug }}" class="text-muted-luxury">{{ product.category.name }}</a>
+            </li>
+        {% endif %}
+        <li class="breadcrumb-item active text-gold" aria-current="page">{{ product.name }}</li>
+    </ol>
+</nav>
+
+<section class="row g-5 align-items-start mb-5">
+    <div class="col-lg-6" data-reveal>
+        <div class="peak-detail-image-wrap position-relative">
+            {% if product.display_image_url %}
+                <img src="{{ product.display_image_url }}" alt="{{ product.name }}">
+            {% endif %}
+            <div class="peak-badge-stack">
+                {% if product.badge %}
+                    <span class="peak-badge">{{ product.badge }}</span>
+                {% else %}
+                    <span></span>
+                {% endif %}
+                {% if product.discount_percent %}
+                    <span class="peak-discount-pill">Save {{ product.discount_percent }}%</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6" data-reveal>
+        <div class="peak-glass-panel">
+            <div class="peak-card-cat mb-2">{{ product.category.name|default:"Signature Release" }}</div>
+            <h1 class="font-display display-5 fw-semibold mb-2">{{ product.name }}</h1>
+            {% if product.subtitle %}
+                <p class="text-muted-luxury fs-6 mb-3">{{ product.subtitle }}</p>
+            {% endif %}
+
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="text-gold">
+                    <i class="bi bi-star-fill"></i>
+                    <strong class="text-white ms-1">{{ product.rating }}</strong>
+                </span>
+                <span class="text-muted-luxury small">({{ product.review_count }} verified reviews)</span>
+                <span class="badge rounded-pill {% if product.stock > 0 %}bg-success bg-opacity-25 text-emerald-accent{% else %}bg-danger bg-opacity-25 text-danger{% endif %}">
+                    {% if product.stock > 0 %}
+                        {{ product.stock }} in stock
+                    {% else %}
+                        Out of stock
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="d-flex align-items-baseline gap-3 mb-4">
+                <span class="font-mono-num fs-2 fw-bold text-gold">₹{{ product.price|floatformat:0 }}</span>
+                {% if product.original_price %}
+                    <span class="font-mono-num fs-5 text-muted-luxury text-decoration-line-through">₹{{ product.original_price|floatformat:0 }}</span>
+                {% endif %}
+            </div>
+
+            <p class="text-muted-luxury mb-4">{{ product.description }}</p>
+
+            <form method="POST" action="{% url 'add_to_cart' product.id %}" class="js-add-to-cart mb-4">
+                {% csrf_token %}
+                <div class="row g-3 align-items-center">
+                    <div class="col-sm-4">
+                        <div class="input-group js-qty-stepper">
+                            <button type="button" class="btn btn-outline-secondary" data-step="-1">−</button>
+                            <input type="number" name="quantity" value="1" min="1" max="{{ product.stock|default:1 }}"
+                                   class="form-control peak-input text-center font-mono-num">
+                            <button type="button" class="btn btn-outline-secondary" data-step="1">+</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-8">
+                        <button type="submit" class="btn-luxury-gold w-100" {% if product.stock <= 0 %}disabled{% endif %}>
+                            <i class="bi bi-bag-plus"></i> Add to Bag
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="d-flex gap-3 flex-wrap mb-4">
+                <a href="{% url 'cart' %}" class="btn-luxury-ghost py-2 px-3" style="font-size: 0.78rem;">
+                    <i class="bi bi-bag-check"></i> View Bag &amp; Checkout
+                </a>
+            </div>
+
+            {% if product.specs %}
+                <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
+                    <h6 class="text-uppercase small letter-spacing-1 text-gold mb-3">Atelier Specifications</h6>
+                    {% for key, val in product.specs.items %}
+                        <div class="peak-spec-row">
+                            <span class="text-muted-luxury">{{ key }}</span>
+                            <span class="text-white fw-medium">{{ val }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% if related_products %}
+<section class="my-5 pt-4">
+    <div class="peak-section-header" data-reveal>
+        <div>
+            <div class="peak-section-kicker">Complete the Look</div>
+            <h2 class="peak-section-title">Curated Pairings</h2>
+        </div>
+    </div>
+    <div class="row g-4">
+        {% for item in related_products %}
+            <div class="col-lg-4 col-md-6">
+                {% include '_product_card.html' with product=item %}
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

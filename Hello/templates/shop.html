@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Collection — Peak Atelier{% endblock %}
+
+{% block content %}
+<section class="py-3">
+    <div class="peak-section-header" data-reveal>
+        <div>
+            <div class="peak-section-kicker">All Releases</div>
+            <h1 class="peak-section-title">Peak Collection</h1>
+        </div>
+        <span class="font-mono-num text-muted-luxury small">{{ products|length }} Piece{{ products|length|pluralize }}</span>
+    </div>
+
+    <div class="peak-filter-panel mb-4" data-reveal>
+        <form method="GET" action="{% url 'shop' %}" class="row g-3 align-items-center">
+            <div class="col-lg-5">
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-secondary text-muted-luxury">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" name="q" value="{{ search_query }}" class="form-control peak-input"
+                           placeholder="Filter by name, material, or category...">
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'shop' %}?sort={{ active_sort }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}"
+                       class="peak-chip {% if active_category == 'all' %}active{% endif %}">All</a>
+                    {% for cat in categories %}
+                        <a href="{% url 'shop' %}?category={{ cat.slug }}&sort={{ active_sort }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}"
+                           class="peak-chip {% if active_category == cat.slug %}active{% endif %}">{{ cat.name }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-lg-3 d-flex gap-2">
+                {% if active_category != 'all' %}
+                    <input type="hidden" name="category" value="{{ active_category }}">
+                {% endif %}
+                <select name="sort" class="form-select peak-select" onchange="this.form.submit()">
+                    <option value="featured" {% if active_sort == 'featured' %}selected{% endif %}>Sort: Featured</option>
+                    <option value="price_asc" {% if active_sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="price_desc" {% if active_sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+                    <option value="rating" {% if active_sort == 'rating' %}selected{% endif %}>Highest Rated</option>
+                </select>
+                <button type="submit" class="btn-luxury-gold py-2 px-3" style="font-size: 0.76rem;">Go</button>
+            </div>
+        </form>
+    </div>
+
+    {% if products %}
+        <div class="row g-4">
+            {% for product in products %}
+                <div class="col-xl-4 col-md-6">
+                    {% include '_product_card.html' with product=product %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="peak-glass-panel text-center py-5">
+            <h3 class="font-display mb-2">No products found</h3>
+            <p class="text-muted-luxury mb-4">Clear your filters to browse every piece in the collection.</p>
+            <a href="{% url 'shop' %}" class="btn-luxury-gold">Show All Products</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

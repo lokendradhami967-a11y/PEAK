@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Order Confirmed {{ order.order_number }} — Peak Atelier{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-lg-8">
+        <div class="peak-glass-panel text-center mb-4" data-reveal>
+            <div class="peak-pillar-icon mx-auto mb-3"><i class="bi bi-check2-all"></i></div>
+            <div class="peak-section-kicker">Reservation Confirmed</div>
+            <h1 class="font-display display-5 mb-2">Thank You, {{ order.full_name }}</h1>
+            <p class="text-muted-luxury mb-3">
+                Your order <span class="font-mono-num text-gold fw-bold">{{ order.order_number }}</span> is now in preparation at our atelier.
+            </p>
+            <span class="badge rounded-pill bg-success bg-opacity-25 text-emerald-accent px-3 py-2">
+                {{ order.get_status_display }} · {{ order.get_payment_method_display }}
+            </span>
+        </div>
+
+        <div class="peak-glass-panel" data-reveal>
+            <h4 class="font-display fs-3 mb-3">Order Receipt</h4>
+            {% for item in order.items.all %}
+                <div class="peak-spec-row">
+                    <span>{{ item.product_name }} <span class="text-muted-luxury">× {{ item.quantity }}</span></span>
+                    <span class="font-mono-num text-gold">₹{{ item.subtotal|floatformat:0 }}</span>
+                </div>
+            {% endfor %}
+            {% if order.discount_amount > 0 %}
+                <div class="peak-spec-row">
+                    <span class="text-emerald-accent">Promo Discount ({{ order.promo_code }})</span>
+                    <span class="font-mono-num text-emerald-accent">-₹{{ order.discount_amount|floatformat:0 }}</span>
+                </div>
+            {% endif %}
+            <div class="peak-spec-row">
+                <span class="text-muted-luxury">Express Shipping</span>
+                <span class="font-mono-num">{% if order.shipping_amount == 0 %}Complimentary{% else %}₹{{ order.shipping_amount|floatformat:0 }}{% endif %}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-baseline mt-3 mb-4">
+                <span class="fs-5 fw-semibold">Total Paid</span>
+                <span class="font-mono-num fs-3 fw-bold text-gold">₹{{ order.total_amount|floatformat:0 }}</span>
+            </div>
+
+            <div class="p-3 rounded-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25 small text-muted-luxury mb-4">
+                <strong class="text-white d-block mb-1">Shipping To</strong>
+                {{ order.full_name }} · {{ order.phone }}<br>
+                {{ order.address }}, {{ order.city }} {{ order.postal_code }}, {{ order.country }}
+            </div>
+
+            <div class="d-flex flex-wrap gap-3">
+                <a href="{% url 'shop' %}" class="btn-luxury-gold">Continue Exploring</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'orders' %}" class="btn-luxury-ghost">View Order History</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,50 +1,153 @@
-
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}Home{% endblock %}
+{% block title %}Peak Atelier — Obsidian &amp; Gold Luxury Essentials{% endblock %}
 
 {% block content %}
- {% load static %}
-<div class="text-center mt-5">
-    <h1>Welcome to Peak!</h1>
-    <p class="lead">Your journey starts here.</p>
-      
-</div>
-<main class="container my-5">
-
-    <h2 class="mb-4">Our Products</h2>
-
-    <div class="product-grid">
-
-        <div class="product-card">
-            <img src="{% static 'images/shoes.jpg' %}" alt="Shoes">
-            <h5>Running Shoes</h5>
-            <p>₹1,499</p>
-            <button class="btn btn-dark">Buy Now</button>
+<!-- Hero Editorial Showcase -->
+<section class="peak-hero mb-5" data-reveal>
+    <img src="{% static 'images/hero-peak.jpg' %}" alt="Peak Atelier Collection" class="peak-hero-bg">
+    <div class="peak-hero-scrim"></div>
+    <div class="peak-hero-content">
+        <div class="peak-eyebrow">
+            <i class="bi bi-gem"></i>
+            Atelier Capsule · 2026
+        </div>
+        <h1 class="peak-hero-title">
+            Sculpted for the <em>Quietly Bold.</em>
+        </h1>
+        <p class="peak-hero-sub">
+            Discover obsidian footwear, brushed-gold horology, smoked oud fragrance, and architectural leather goods crafted for effortless presence.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+            <a href="#collection" class="btn-luxury-gold">
+                Explore Collection <i class="bi bi-arrow-down-right"></i>
+            </a>
+            <a href="{% url 'about' %}" class="btn-luxury-ghost">
+                The Atelier Story
+            </a>
         </div>
 
-        <div class="product-card">
-            <img src="{% static 'images/watch.jpg' %}" alt="Watch">
-            <h5>Smart Watch</h5>
-            <p>₹2,499</p>
-            <button class="btn btn-dark">Buy Now</button>
+        <div class="peak-hero-stats">
+            <div>
+                <div class="peak-stat-value">4.9<span class="text-gold">★</span></div>
+                <div class="peak-stat-label">Client Rating</div>
+            </div>
+            <div>
+                <div class="peak-stat-value">24h</div>
+                <div class="peak-stat-label">Express Dispatch</div>
+            </div>
+            <div>
+                <div class="peak-stat-value">2 Yr</div>
+                <div class="peak-stat-label">Atelier Warranty</div>
+            </div>
         </div>
+    </div>
+</section>
 
-        <div class="product-card">
-            <img src="{% static 'images/bag.jpg' %}" alt="Bag">
-            <h5>Hand Bag</h5>
-            <p>₹999</p>
-            <button class="btn btn-dark">Buy Now</button>
+<!-- Collection Filter & Grid -->
+<section id="collection" class="my-5">
+    <div class="peak-section-header" data-reveal>
+        <div>
+            <div class="peak-section-kicker">Curated Releases</div>
+            <h2 class="peak-section-title">The Signature Collection</h2>
         </div>
-
-        <div class="product-card">
-            <img src="{% static 'images/perfume.jpg' %}" alt="Perfume">
-            <h5>Perfume</h5>
-            <p>₹799</p>
-            <button class="btn btn-dark">Buy Now</button>
-        </div>
-
+        <a href="{% url 'shop' %}" class="btn-luxury-ghost py-2 px-3" style="font-size: 0.78rem;">
+            View Full Catalog <i class="bi bi-arrow-right"></i>
+        </a>
     </div>
 
-</main>
+    <div class="peak-filter-panel mb-4" data-reveal>
+        <form method="GET" action="{% url 'index' %}#collection" class="row g-3 align-items-center">
+            <div class="col-lg-5">
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-secondary text-muted-luxury">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" name="q" value="{{ search_query }}" class="form-control peak-input"
+                           placeholder="Search sneakers, watches, oud, leather...">
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'index' %}?sort={{ active_sort }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}#collection"
+                       class="peak-chip {% if active_category == 'all' %}active{% endif %}">All</a>
+                    {% for cat in categories %}
+                        <a href="{% url 'index' %}?category={{ cat.slug }}&sort={{ active_sort }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}#collection"
+                           class="peak-chip {% if active_category == cat.slug %}active{% endif %}">{{ cat.name }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-lg-3 d-flex gap-2">
+                {% if active_category != 'all' %}
+                    <input type="hidden" name="category" value="{{ active_category }}">
+                {% endif %}
+                <select name="sort" class="form-select peak-select" onchange="this.form.submit()">
+                    <option value="featured" {% if active_sort == 'featured' %}selected{% endif %}>Sort: Featured</option>
+                    <option value="price_asc" {% if active_sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="price_desc" {% if active_sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+                    <option value="rating" {% if active_sort == 'rating' %}selected{% endif %}>Highest Rated</option>
+                </select>
+                <button type="submit" class="btn-luxury-gold py-2 px-3" style="font-size: 0.76rem;">Go</button>
+            </div>
+        </form>
+    </div>
+
+    {% if products %}
+        <div class="row g-4">
+            {% for product in products %}
+                <div class="col-xl-4 col-md-6">
+                    {% include '_product_card.html' with product=product %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="peak-glass-panel text-center py-5">
+            <i class="bi bi-search fs-1 text-gold mb-3 d-block"></i>
+            <h3 class="font-display mb-2">No pieces matched your search</h3>
+            <p class="text-muted-luxury mb-4">Try clearing your filters or exploring the full Peak Atelier collection.</p>
+            <a href="{% url 'index' %}#collection" class="btn-luxury-gold">Reset Filters</a>
+        </div>
+    {% endif %}
+</section>
+
+<!-- Luxury Pillars -->
+<section class="my-5 pt-4">
+    <div class="peak-section-header" data-reveal>
+        <div>
+            <div class="peak-section-kicker">The Peak Standard</div>
+            <h2 class="peak-section-title">Crafted Without Compromise</h2>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4" data-reveal>
+            <div class="peak-pillar">
+                <div class="peak-pillar-icon"><i class="bi bi-shield-check"></i></div>
+                <h4 class="font-display fs-3 mb-2">Verified Provenance</h4>
+                <p class="text-muted-luxury small mb-0">
+                    Every piece ships with serialized atelier authenticity, full-grain materials, and a two-year mechanical and hardware guarantee.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4" data-reveal>
+            <div class="peak-pillar">
+                <div class="peak-pillar-icon"><i class="bi bi-lightning-charge"></i></div>
+                <h4 class="font-display fs-3 mb-2">White-Glove Dispatch</h4>
+                <p class="text-muted-luxury small mb-0">
+                    Orders above ₹1,999 unlock complimentary insured express courier delivery inside matte-obsidian presentation boxes.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4" data-reveal>
+            <div class="peak-pillar">
+                <div class="peak-pillar-icon"><i class="bi bi-stars"></i></div>
+                <h4 class="font-display fs-3 mb-2">Private Concierge</h4>
+                <p class="text-muted-luxury small mb-0">
+                    Need sizing advice, bespoke gifting, or corporate editions? Reach our dedicated styling desk directly anytime.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

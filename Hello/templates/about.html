@@ -1,29 +1,28 @@
-
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}About - Peak{% endblock %}
+{% block title %}Our Atelier — Peak{% endblock %}
 
 {% block content %}
-<div class="mt-4">
-    <h1>About Peak</h1>
-
-    <p class="lead">
-        Peak is a web application built using Python and Django.
-    </p>
-
-    <p>
-        This project helps us learn web development, user authentication,
-        database management, HTML, CSS, and Bootstrap.
-    </p>
-
-    <h4>Features</h4>
-    <ul>
-        <li>User registration</li>
-        <li>Login and logout</li>
-        <li>Database integration</li>
-        <li>Responsive design</li>
-    </ul>
-
-    <a href="{% url 'index' %}" class="btn btn-warning">Back to Home</a>
+<div class="row g-5 align-items-center py-4">
+    <div class="col-lg-6" data-reveal>
+        <div class="peak-section-kicker">The House of Peak</div>
+        <h1 class="font-display display-4 mb-3">Designed in Obsidian, Finished in Gold.</h1>
+        <p class="text-muted-luxury fs-5 mb-4">
+            Peak Atelier merges architectural silhouettes, tactile full-grain materials, and modern digital precision into everyday luxury objects.
+        </p>
+        <p class="text-muted-luxury mb-4">
+            Built on a full-stack Python &amp; Django platform, every collection release pairs studio-crafted hardware with seamless online ordering, real-time inventory, and concierge care.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+            <a href="{% url 'shop' %}" class="btn-luxury-gold">Explore Collection</a>
+            <a href="{% url 'contact' %}" class="btn-luxury-ghost">Contact Concierge</a>
+        </div>
+    </div>
+    <div class="col-lg-6" data-reveal>
+        <div class="peak-detail-image-wrap">
+            <img src="{% static 'images/hero-peak.jpg' %}" alt="Peak Atelier Studio">
+        </div>
+    </div>
 </div>
 {% endblock %}
