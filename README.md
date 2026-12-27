@@ -1,233 +1,51 @@
-## Peak Atelier
+# PEAK Atelier
 
-## Premium Shopping. Timeless Style.
+> Premium shopping. Timeless style. A full-stack Django e-commerce storefront with a dark luxury editorial design.
 
-## Peak Atelier is a full-stack e-commerce web application built with Django and Python. It features a Dark Luxury Editorial design, combining elegant visuals with a complete online shopping experience.
-
-
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?logo=django&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-07405E?logo=sqlite&logoColor=white)
 
 ## Features
 
-###Shopping Experience
-- Premium product catalog.
-- Product categories and filtering.
-- Live product search.
-- Product detail pages.
-- Product ratings and reviews display.
-- Featured products and special offers.
+**Storefront**
+- Curated product catalog with categories, filtering, live search, and featured offerings
+- Product detail pages with ratings, stock, and compare-at pricing
 
-### Cart & Checkout
-- Add products to cart.
-- Increase or decrease product quantities.
-- Guest and authenticated user carts.
-- Automatic cart merging after login.
-- Promo code support.
-- Automatic shipping calculations.
-- Secure order creation.
-- Order confirmation and order history.
+**Cart & Checkout**
+- Guest and authenticated carts that merge automatically after login
+- Quantity updates, promo codes (`PEAK10`, `LUXURY15`), shipping calculation
+- Checkout form, order confirmation, and order history
 
-### Authentication
-- User registration.
-- User login and logout.
-- Guest shopping support.
-- Persistent user shopping carts.
+**Account & Admin**
+- Sign up / login / logout with duplicate-email validation
+- Django admin for products, categories, inventory, orders, and contact messages
 
-### UI & Design
-- Dark Luxury Editorial theme.
-- Obsidian and charcoal backgrounds.
-- Champagne gold and emerald accents.
-- Glassmorphism effects.
-- Responsive layouts.
-- Smooth scroll animations.
-- Interactive shopping notifications.
-
-###  Admin & Backend
-- Django ORM and database integration.
-- Product and category management.
-- Django administration panel.
-- Inventory and stock management.
-- Order management.
-- Contact message management.
-
----
-
-##  Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Backend programming |
-| Django | Web framework |
-| SQLite | Database |
-| HTML5 | Structure |
-| CSS3 | Styling |
-| JavaScript | Frontend interactions |
-| Bootstrap 5 | Responsive UI |
-| Git & GitHub | Version control |
-
----
-
-## Project Structure
-
-```
-Hello/
-│
-├── Hello/
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-│
-├── home/
-│   ├── migrations/
-│   ├── management/
-│   │   └── commands/
-│   │       └── seed_peak.py
-│   ├── templates/
-│   ├── static/
-│   │   ├── css/
-│   │   ├── js/
-│   │   └── images/
-│   ├── models.py
-│   ├── views.py
-│   ├── urls.py
-│   ├── forms.py
-│   ├── admin.py
-│   └── tests.py
-│
-├── static/
-├── templates/
-├── manage.py
-├── db.sqlite3
-└── README.md
-```
-
-*Note: The structure above is a guide; actual folders may differ slightly.*
-
----
+**Design**
+- Obsidian & charcoal palette with champagne-gold accents, glassmorphism, scroll-reveal animations, and toast notifications
 
 ## Getting Started
 
-### 1. Clone the Repository
-
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### 2. Navigate to the Project
-
-```bash
-cd Hello
-```
-
-### 3. Create a Virtual Environment
-
-```bash
+git clone https://github.com/lokendradhami967-a11y/PEAK.git
+cd PEAK/Hello
 python -m venv venv
-```
-
-### 4. Activate Virtual Environment
-
-Windows PowerShell:
-
-```powershell
-.\venv\Scripts\Activate
-```
-
-### 5. Install Dependencies
-
-```bash
-pip install django
-```
-
-If a `requirements.txt` file is available:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 6. Apply Database Migrations
-
-```bash
+# Windows: .\venv\Scripts\Activate.ps1   |   macOS/Linux: source venv/bin/activate
+pip install django pillow
 python manage.py migrate
-```
-
-### 7. Add Sample Products
-
-```bash
 python manage.py seed_peak
-```
-
-### 8. Start Development Server
-
-```bash
 python manage.py runserver
 ```
 
-Open your browser:
+Open **http://127.0.0.1:8000/**.
 
-```text
-http://127.0.0.1:8000/
-```
+Run tests: `python manage.py test home`
 
----
+## Tech Stack
 
-##  Promotional Offers
-
-The application includes promotional codes:
-
-| Promo Code | Discount |
-|---|---|
-| PEAK10 | 10% OFF |
-| LUXURY15 | 15% OFF |
-
-Free shipping is available on eligible orders above ₹1,999.
+Python · Django · SQLite · HTML5 / CSS3 · Bootstrap 5 · JavaScript
 
 ---
-
-## Testing
-
-Run the Django system check:
-
-```bash
-python manage.py check
-```
-
-Run application tests:
-
-```bash
-python manage.py test home
-```
-
----
-
-##  Future Improvements
-
-- Payment gateway integration.
-- Wishlist functionality.
-- Product reviews and feedback.
-- Email order notifications.
-- Advanced inventory management.
-- AI-powered product recommendations.
-- Analytics dashboard.
-- Deployment to a production server.
-
----
-
-##  Developer
-
-**Lokendra Dhami**
-
-BCA Student | Python & Django Developer | AI/ML Enthusiast
-
-Interested in backend development, full-stack engineering, and artificial intelligence.
-
----
-
-## License
-
-This project is currently developed for learning and portfolio purposes.
-
----
-
- **If you like this project, consider giving it a star on GitHub!**
 
 *Peak Atelier — Elevate Your Everyday.*
